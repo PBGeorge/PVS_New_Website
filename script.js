@@ -1,187 +1,267 @@
 /* ============================================================
    Power Vantage Solutions — interactions
-   header progress · reveals · chat demo · use-case carousel ·
-   process scroll-link · mobile menu · contact form
+   header state · mobile menu · badge lifecycle run · contact form
    ============================================================ */
-
-// ---- Force scroll to top on load ----
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-window.scrollTo(0, 0);
 
 const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reduceMotion) document.body.classList.add('animated');
 
-// ---- Mobile menu ----
-function toggleMenu() {
-  document.getElementById('navMobile').classList.toggle('open');
-}
-function closeMenu() {
-  document.getElementById('navMobile').classList.remove('open');
-}
-
-// ---- Header scroll progress ----
-const progressEl = document.getElementById('navProgress');
+/* ---- Header hairline once the page scrolls ---- */
+const header = document.getElementById('siteHeader');
 function onScroll() {
-  const se = document.scrollingElement || document.documentElement;
-  const p = se.scrollTop / Math.max(1, se.scrollHeight - innerHeight);
-  if (progressEl) progressEl.style.transform = `scaleX(${Math.min(1, Math.max(0, p))})`;
-  updateProcess();
+  if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
 }
 window.addEventListener('scroll', onScroll, { passive: true });
-window.addEventListener('resize', onScroll);
-
-// ---- Scroll reveal ----
-const revealObserver = new IntersectionObserver(
-  (entries) => entries.forEach((e) => {
-    if (e.isIntersecting) {
-      e.target.classList.add('is-visible');
-      revealObserver.unobserve(e.target);
-    }
-  }),
-  { threshold: 0.1, rootMargin: '0px 0px -6% 0px' }
-);
-document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
-
-// ---- Process scroll-linked progress ----
-const processSteps = document.getElementById('processSteps');
-const processFill = document.getElementById('processFill');
-function updateProcess() {
-  if (!processSteps || !processFill) return;
-  const r = processSteps.getBoundingClientRect();
-  const q = Math.max(0, Math.min(1, (innerHeight * 0.55 - r.top) / r.height));
-  processFill.style.transform = `scaleY(${q})`;
-  processSteps.querySelectorAll('[data-step]').forEach((n) => {
-    n.classList.toggle('is-active', n.getBoundingClientRect().top < innerHeight * 0.55);
-  });
-}
 onScroll();
 
+/* ---- Mobile menu ---- */
+const navToggle = document.getElementById('navToggle');
+const navMobile = document.getElementById('navMobile');
+function setMenu(open) {
+  if (!navToggle || !navMobile) return;
+  navMobile.classList.toggle('open', open);
+  navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+if (navToggle) navToggle.addEventListener('click', () => setMenu(!navMobile.classList.contains('open')));
+if (navMobile) navMobile.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+/* ---- Preselect a service in the contact form: ?service=Employee+lifecycle or data-service links ---- */
+function selectService(value) {
+  const input = value && document.querySelector(`#serviceGroup input[value="${CSS.escape(value)}"]`);
+  if (input) input.checked = true;
+}
+selectService(new URLSearchParams(location.search).get('service'));
+document.querySelectorAll('[data-service]').forEach((link) => {
+  link.addEventListener('click', () => {
+    selectService(link.dataset.service);
+  });
+});
+
 /* ============================================================
-   Hero chat simulation (decorative)
+   Agent run (decorative, simulated)
+   A record card (ticket, invoice batch, staff badge) being worked on
+   by an agent. Each page picks a set with <figure data-run="...">.
    ============================================================ */
-const SCRIPTS = [
-  { channel: 'Website chat · Support', steps: [
-    ['user', 'Hi — invoice INV-2207 has the wrong VAT number on it.'],
-    ['agent', 'Thanks, Ana. I found INV-2207 on your account and corrected the VAT number.'],
-    ['action', 'Dataverse updated · Corrected invoice emailed'],
-    ['agent', 'Done. Anything else I can help with?'] ] },
-  { channel: 'Microsoft Teams · HR', steps: [
-    ['user', 'How many holiday days do I have left this year?'],
-    ['agent', 'You have 12 days left for 2026. Want me to book some?'],
-    ['user', 'Yes — 3 to 7 November.'],
-    ['action', 'Leave request sent to your manager'] ] },
-  { channel: 'Outlook · Finance', steps: [
-    ['user', 'Forwarded: 14 supplier invoices (PDF)'],
-    ['agent', "Extracted totals, dates and PO numbers from all 14. Two don't match an open PO."],
-    ['action', '12 posted to ERP · 2 flagged for review'] ] }
-];
+const BADGE_PERSON = { org: 'Halden Logistics', tile: 'SM', title: 'Sofia Martin', badge: true };
+const RUNS = {
+  home: [
+    {
+      tab: 'Support', tone: 'blue',
+      source: 'Website chat · customer', text: 'Hi, invoice INV-2207 has the wrong VAT number on it.',
+      org: 'Halden Logistics · Support', state: 'Resolved', tile: '#', title: 'Ticket 4821',
+      sub: 'Wrong VAT number on INV-2207', meta: [['Customer', 'Ana Ribeiro'], ['Channel', 'Web chat']],
+      tasks: [
+        ['Customer and invoice found', 'Dynamics 365'],
+        ['VAT number corrected on INV-2207', 'Dataverse'],
+        ['Corrected invoice emailed', 'Outlook'],
+        ['Ticket closed with a summary', 'Copilot Studio'],
+      ],
+    },
+    {
+      tab: 'Invoices', tone: 'teal',
+      source: 'Outlook · finance inbox', text: 'Forwarded: 14 supplier invoices (PDF) for this week.',
+      org: 'Halden Logistics · Finance', state: 'Posted', tile: 'PDF', title: 'Batch FIN-0312',
+      sub: '14 supplier invoices', meta: [['Posted', '12 of 14'], ['For review', '2']],
+      tasks: [
+        ['Totals, dates and PO numbers read', 'AI Builder'],
+        ['Matched against open purchase orders', 'Dynamics 365'],
+        ['12 invoices posted to the ERP', 'Power Automate'],
+        ['2 mismatches sent for review', 'Teams'],
+      ],
+    },
+    {
+      tab: 'New joiner', tone: 'gold', ...BADGE_PERSON,
+      source: 'HR system · new starter', text: 'Sofia Martin joins Finance as an analyst on Monday 12 January.',
+      state: 'Issued', sub: 'Finance analyst', meta: [['Staff ID', 'HL-20418'], ['Starts', '12 Jan 2027']],
+      tasks: [
+        ['Account and email created', 'Entra ID'],
+        ['Microsoft 365 licence assigned', 'M365'],
+        ['Added to the Finance team', 'Teams'],
+        ['Laptop requested from IT', 'Power Automate'],
+      ],
+    },
+  ],
+  lifecycle: [
+    {
+      tab: 'Onboarding', tone: 'blue', ...BADGE_PERSON,
+      source: 'HR system · new starter', text: 'Sofia Martin joins Finance as an analyst on Monday 12 January.',
+      state: 'Issued', sub: 'Finance analyst', meta: [['Staff ID', 'HL-20418'], ['Starts', '12 Jan 2027']],
+      tasks: [
+        ['Account and email created', 'Entra ID'],
+        ['Microsoft 365 licence assigned', 'M365'],
+        ['Added to the Finance team', 'Teams'],
+        ['Laptop requested from IT', 'Power Automate'],
+        ['Welcome pack sent for day one', 'Outlook'],
+      ],
+    },
+    {
+      tab: 'Role change', tone: 'teal', ...BADGE_PERSON,
+      source: 'Manager in Teams · role change', text: 'Sofia becomes Finance lead from 1 June. She needs invoice approval rights.',
+      state: 'Updated', sub: 'Finance lead', meta: [['Staff ID', 'HL-20418'], ['Changed', '01 Jun 2027']],
+      tasks: [
+        ['Role and manager updated', 'Entra ID'],
+        ['Approval rights granted', 'Dynamics 365'],
+        ['Payroll site access added', 'SharePoint'],
+        ['Old analyst permissions removed', 'Entra ID'],
+        ['Change logged for audit', 'Dataverse'],
+      ],
+    },
+    {
+      tab: 'Offboarding', tone: 'gold', ...BADGE_PERSON, stamp: 'Access revoked',
+      source: 'HR system · offboarding', text: "Sofia's last day is Friday 30 September.",
+      state: 'Revoked', sub: 'Finance lead', meta: [['Staff ID', 'HL-20418'], ['Last day', '30 Sep 2027']],
+      tasks: [
+        ['Sign-in blocked at 17:00', 'Entra ID'],
+        ['Licence released for reuse', 'M365'],
+        ['Mailbox and files handed to manager', 'Exchange'],
+        ['Laptop return booked', 'Power Automate'],
+      ],
+    },
+  ],
+};
+const CHECK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 
-const chatBody = document.getElementById('chatBody');
-const chatChannel = document.getElementById('chatChannel');
-const chatScenario = document.getElementById('chatScenario');
-
-function bubbleFor(role, text) {
-  const wrap = document.createElement('div');
-  wrap.className = 'chat-msg';
-  if (role === 'user') {
-    wrap.innerHTML = `<div class="bubble-user"></div>`;
-    wrap.firstChild.textContent = text;
-  } else if (role === 'agent') {
-    wrap.innerHTML = `<div class="bubble-agent"></div>`;
-    wrap.firstChild.textContent = text;
-  } else {
-    wrap.innerHTML = `<div class="bubble-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span></span></div>`;
-    wrap.querySelector('span').textContent = text;
-  }
-  return wrap;
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
 }
 
-let chatTimer = null;
-function runChat() {
-  if (!chatBody) return;
-  let si = 0, k = 0;
-  const next = () => {
-    const sc = SCRIPTS[si];
-    if (k === 0) {
-      chatBody.innerHTML = '';
-      if (chatChannel) chatChannel.textContent = sc.channel;
-      if (chatScenario) chatScenario.textContent = `${si + 1} / ${SCRIPTS.length}`;
-    }
-    if (k >= sc.steps.length) {
-      chatTimer = setTimeout(() => {
-        const fadeOut = chatBody.animate(
-          [{ opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: 'translateY(-10px)', filter: 'blur(4px)' }],
-          { duration: reduceMotion ? 0 : 320, easing: 'ease-in', fill: 'forwards' }
-        );
-        fadeOut.onfinish = () => { si = (si + 1) % SCRIPTS.length; k = 0; fadeOut.cancel(); next(); };
-      }, 3000);
+document.querySelectorAll('[data-run]').forEach((run) => {
+  const steps = RUNS[run.dataset.run];
+  if (!steps) return;
+
+  // ---- build the shell once ----
+  const tabs = el('div', 'run-tabs');
+  tabs.setAttribute('role', 'tablist');
+  tabs.setAttribute('aria-label', 'Example');
+  const tabBtns = steps.map((st, i) => {
+    const b = el('button', 'run-tab', st.tab);
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.addEventListener('click', () => { paused = true; show(i); });
+    tabs.appendChild(b);
+    return b;
+  });
+  tabs.appendChild(el('span', 'run-tab-ind')).setAttribute('aria-hidden', 'true');
+  tabs.style.setProperty('--n', steps.length);
+
+  const request = el('p', 'run-request');
+  const source = request.appendChild(el('span', 'run-source'));
+  const text = request.appendChild(el('span', 'run-text'));
+
+  const card = el('div', 'badge');
+  const slot = card.appendChild(el('span', 'badge-slot'));
+  slot.setAttribute('aria-hidden', 'true');
+  const band = card.appendChild(el('div', 'badge-band'));
+  const org = band.appendChild(el('span'));
+  const state = band.appendChild(el('span', 'badge-state'));
+  const body = card.appendChild(el('div', 'badge-body'));
+  const tile = body.appendChild(el('span', 'badge-photo'));
+  tile.setAttribute('aria-hidden', 'true');
+  const id = body.appendChild(el('div', 'badge-id'));
+  const title = id.appendChild(el('strong'));
+  const sub = id.appendChild(el('span'));
+  const meta = id.appendChild(el('dl', 'badge-meta'));
+  const stamp = card.appendChild(el('span', 'badge-void'));
+  stamp.setAttribute('aria-hidden', 'true');
+
+  const list = el('ol', 'run-tasks');
+  const foot = el('figcaption', 'run-foot');
+  foot.innerHTML = '<span><span class="live-dot" aria-hidden="true"></span>Agent at work</span><span>Simulated example</span>';
+
+  run.replaceChildren(tabs, request, card, list, foot);
+
+  let timers = [];
+  let current = 0;
+  let paused = false;
+  const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+
+  function renderTasks(st, done) {
+    list.replaceChildren(...st.tasks.map(([label, sys]) => {
+      const li = el('li', 'run-task' + (done ? ' is-done' : ''));
+      const mark = li.appendChild(el('span', 'run-task-mark'));
+      mark.innerHTML = CHECK;
+      li.appendChild(el('span', '', label));
+      li.appendChild(el('span', 'run-task-sys', sys));
+      return li;
+    }));
+  }
+
+  function apply(st) {
+    source.textContent = st.source;
+    text.textContent = st.text;
+    org.textContent = st.org;
+    state.textContent = st.state;
+    tile.textContent = st.tile;
+    title.textContent = st.title;
+    sub.textContent = st.sub;
+    stamp.textContent = st.stamp || '';
+    meta.replaceChildren(...st.meta.map(([k, v]) => {
+      const d = el('div');
+      d.append(el('dt', '', k), el('dd', '', v));
+      return d;
+    }));
+    card.classList.toggle('badge--plain', !st.badge);
+    request.classList.remove('is-swapping');
+    card.classList.remove('is-swapping');
+  }
+
+  function show(i, { animate = true } = {}) {
+    clear();
+    current = i;
+    const st = steps[i];
+    const sameRecord = run.dataset.title === st.title;
+    run.dataset.title = st.title;
+    run.dataset.tone = st.tone;
+    tabs.style.setProperty('--i', i);
+    run.classList.remove('is-revoked');
+    tabBtns.forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+
+    if (!animate || reduceMotion) {
+      apply(st);
+      renderTasks(st, true);
+      if (st.stamp) run.classList.add('is-revoked');
       return;
     }
-    const [role, text] = sc.steps[k]; k++;
-    const push = () => chatBody.appendChild(bubbleFor(role, text));
-    if (role === 'agent') {
-      chatTimer = setTimeout(() => {
-        const typing = document.createElement('div');
-        typing.className = 'typing-indicator';
-        typing.innerHTML = '<span></span><span></span><span></span>';
-        chatBody.appendChild(typing);
-        chatTimer = setTimeout(() => {
-          typing.remove();
-          push();
-          chatTimer = setTimeout(next, 1500);
-        }, 1200);
-      }, 350);
-    } else {
-      chatTimer = setTimeout(() => { push(); chatTimer = setTimeout(next, role === 'user' ? 500 : 1300); }, k === 1 ? 700 : 400);
-    }
-  };
-  next();
-}
-if (chatBody) {
-  if (reduceMotion) {
-    chatBody.innerHTML = '';
-    SCRIPTS[0].steps.forEach(([role, text]) => chatBody.appendChild(bubbleFor(role, text)));
-    if (chatChannel) chatChannel.textContent = SCRIPTS[0].channel;
-    if (chatScenario) chatScenario.textContent = `1 / ${SCRIPTS.length}`;
-  } else {
-    runChat();
-  }
-}
 
-/* ============================================================
-   Use-case carousel — native horizontal scroll + snap
-   ============================================================ */
-(function initCarousel() {
-  const view = document.getElementById('ucCarousel');
-  const track = document.getElementById('ucTrack');
-  const prevBtn = document.getElementById('ucPrev');
-  const nextBtn = document.getElementById('ucNext');
-  const rail = document.querySelector('.carousel-rail');
-  const thumb = document.getElementById('ucThumb');
-  if (!view || !track) return;
+    request.classList.add('is-swapping');
+    if (!sameRecord) card.classList.add('is-swapping');
+    later(() => {
+      apply(st);
+      renderTasks(st, false);
+      let t = 500;
+      [...list.children].forEach((li, k) => {
+        later(() => li.classList.add('is-working'), t);
+        t += 650;
+        later(() => {
+          li.classList.remove('is-working');
+          li.classList.add('is-done');
+          if (st.stamp && k === 0) run.classList.add('is-revoked');
+        }, t);
+        t += 120;
+      });
+      later(() => { if (!paused) show((i + 1) % steps.length); }, t + 2600);
+    }, 260);
+  }
 
-  function cardStep() {
-    const c = track.children[0];
-    if (!c) return 400;
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 16;
-    return c.getBoundingClientRect().width + gap;
-  }
-  function updateThumb() {
-    if (!rail || !thumb) return;
-    const maxScroll = track.scrollWidth - view.clientWidth;
-    const ratio = Math.min(1, view.clientWidth / track.scrollWidth);
-    const railW = rail.clientWidth;
-    const w = Math.max(24, railW * ratio);
-    const p = maxScroll <= 0 ? 0 : view.scrollLeft / maxScroll;
-    thumb.style.width = w + 'px';
-    thumb.style.transform = `translateX(${p * (railW - w)}px)`;
-  }
-  view.addEventListener('scroll', () => requestAnimationFrame(updateThumb), { passive: true });
-  window.addEventListener('resize', updateThumb);
-  if (prevBtn) prevBtn.addEventListener('click', () => view.scrollBy({ left: -cardStep(), behavior: 'smooth' }));
-  if (nextBtn) nextBtn.addEventListener('click', () => view.scrollBy({ left: cardStep(), behavior: 'smooth' }));
-  updateThumb();
-})();
+  if (reduceMotion) { show(0, { animate: false }); return; }
+  apply(steps[0]);
+  run.dataset.tone = steps[0].tone;
+  run.dataset.title = steps[0].title;
+  tabs.style.setProperty('--i', 0);
+  tabBtns[0].setAttribute('aria-selected', 'true');
+  renderTasks(steps[0], false);
+  // run only while visible
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) { clear(); renderTasks(steps[current], true); }
+    else if (!timers.length) show(current);
+  }, { threshold: 0.2 }).observe(run);
+});
 
 /* ============================================================
    Contact form — validation + submit.php
@@ -192,71 +272,58 @@ if (chatBody) {
   const success = document.getElementById('contactSuccess');
   const successName = document.getElementById('successName');
   const resetBtn = document.getElementById('contactReset');
-  const errName = document.getElementById('errName');
-  const errEmail = document.getElementById('errEmail');
-  const errMessage = document.getElementById('errMessage');
-  const nameInput = document.getElementById('pv-name');
-  const emailInput = document.getElementById('pv-email');
-  const msgInput = document.getElementById('pv-msg');
+  const fields = [
+    { input: document.getElementById('pv-name'),  err: document.getElementById('errName'),    test: (v) => v.length > 0, key: 'contact.form.errName' },
+    { input: document.getElementById('pv-email'), err: document.getElementById('errEmail'),   test: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), key: 'contact.form.errEmail' },
+    { input: document.getElementById('pv-msg'),   err: document.getElementById('errMessage'), test: (v) => v.length > 0, key: 'contact.form.errMessage' },
+  ];
+  const t = (key) => (typeof strings !== 'undefined' && strings[key]) || key;
 
-  function t(key) {
-    return (typeof strings !== 'undefined' && strings[key]) || key;
-  }
-
-  function validateField(input, errEl, test, key) {
-    const ok = test(input.value.trim());
-    if (errEl) {
-      errEl.textContent = ok ? '' : t(key);
-      errEl.classList.toggle('visible', !ok);
-    }
+  function validate(f) {
+    const ok = f.test(f.input.value.trim());
+    f.err.textContent = ok ? '' : t(f.key);
+    f.err.classList.toggle('visible', !ok);
+    f.input.setAttribute('aria-invalid', String(!ok));
     return ok;
   }
-  function validateName() { return validateField(nameInput, errName, (v) => v.length > 0, 'contact.form.errName'); }
-  function validateEmail() { return validateField(emailInput, errEmail, (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), 'contact.form.errEmail'); }
-  function validateMessage() { return validateField(msgInput, errMessage, (v) => v.length > 0, 'contact.form.errMessage'); }
-
-  nameInput.addEventListener('blur', validateName);
-  emailInput.addEventListener('blur', validateEmail);
-  msgInput.addEventListener('blur', validateMessage);
+  fields.forEach((f) => {
+    f.input.addEventListener('blur', () => { if (f.input.value) validate(f); });
+    f.input.addEventListener('input', () => { if (f.input.getAttribute('aria-invalid') === 'true') validate(f); });
+  });
 
   window.handleSubmit = function (e) {
     e.preventDefault();
-    const okName = validateName(), okEmail = validateEmail(), okMessage = validateMessage();
-    if (!okName || !okEmail || !okMessage) return false;
+    const results = fields.map(validate);
+    const firstBad = fields[results.indexOf(false)];
+    if (firstBad) { firstBad.input.focus(); return false; }
 
     const btn = form.querySelector('button[type=submit]');
     const btnText = form.querySelector('.btn-text');
     const original = btnText.textContent;
     btnText.textContent = t('contact.form.sending');
     btn.disabled = true;
-
-    const firstName = (nameInput.value.trim().split(/\s+/)[0]) || 'there';
+    const firstName = fields[0].input.value.trim().split(/\s+/)[0] || 'there';
 
     fetch('submit.php', { method: 'POST', body: new FormData(form) })
       .then((r) => r.json())
       .then((data) => {
         if (data.success) {
-          if (successName) successName.textContent = firstName;
+          successName.textContent = firstName;
           form.hidden = true;
-          if (success) success.hidden = false;
+          success.hidden = false;
         } else {
           alert(data.error || t('contact.form.error'));
         }
       })
       .catch(() => alert(t('contact.form.networkError')))
-      .finally(() => {
-        btnText.textContent = original;
-        btn.disabled = false;
-      });
+      .finally(() => { btnText.textContent = original; btn.disabled = false; });
     return false;
   };
 
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      form.reset();
-      [errName, errEmail, errMessage].forEach((el) => { if (el) { el.textContent = ''; el.classList.remove('visible'); } });
-      form.hidden = false;
-      if (success) success.hidden = true;
-    });
-  }
+  if (resetBtn) resetBtn.addEventListener('click', () => {
+    form.reset();
+    fields.forEach((f) => { f.err.textContent = ''; f.err.classList.remove('visible'); f.input.removeAttribute('aria-invalid'); });
+    form.hidden = false;
+    success.hidden = true;
+  });
 })();

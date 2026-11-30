@@ -1,10 +1,22 @@
 <!DOCTYPE html>
+<!--
+  DIRECTION CONTRACT — Power Vantage Solutions, "Access badge lifecycle"
+  THESIS: Agents doing real admin work, shown as records being issued and updated: tickets, invoice batches,
+  staff badges. Refuses the category's glowing-orb AI hero.
+  OWN-WORLD: Cool paper-white ground, ink-navy type, the logo's blue / teal / gold as the three stages of any
+  run. Record cards with a coloured band, mono for IDs and dates only, hairline-ruled lists instead of card grids.
+  STORY: Home shows the agent at work across support, invoices and onboarding, lists services, and points to
+  /solutions/ (all solutions) and /solutions/employee-lifecycle/ (Employee Lifecycle Automation). One primary action: the free discovery call.
+  FIRST VIEWPORT: Left, headline + one primary and one secondary action. Right, the live agent run.
+  FORM: Grounded direction 3 of 7, seed key b1e41e9a, staging: split hero with the run as the product view.
+  FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Power Vantage Solutions — AI Agents &amp; Copilot Studio Consultancy</title>
-  <meta name="description" content="Power Vantage Solutions builds AI agents with Microsoft Copilot Studio and integrates generative AI into real business workflows — backed by Power Apps and Power Automate delivery for businesses across Europe and remotely." />
+  <meta name="description" content="Power Vantage Solutions builds AI agents with Microsoft Copilot Studio and automates the processes behind them — including employee onboarding and offboarding — with Power Apps and Power Automate, for businesses across Europe and remotely." />
   <link rel="canonical" href="https://powervantagesolutions.com/" />
 
   <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -14,7 +26,7 @@
   <meta property="og:site_name" content="Power Vantage Solutions" />
   <meta property="og:url" content="https://powervantagesolutions.com/" />
   <meta property="og:title" content="Power Vantage Solutions — AI Agents &amp; Copilot Studio Consultancy" />
-  <meta property="og:description" content="We build Copilot Studio AI agents and integrate generative AI into your business — from customer support and internal knowledge assistants to document automation — powered by the Microsoft Power Platform." />
+  <meta property="og:description" content="We build Copilot Studio AI agents and automate the work behind them — from employee onboarding to customer support and invoice processing — on the Microsoft Power Platform." />
   <meta property="og:image" content="https://powervantagesolutions.com/og-image.png" />
   <meta property="og:image:width" content="512" />
   <meta property="og:image:height" content="512" />
@@ -22,13 +34,15 @@
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Power Vantage Solutions — AI Agents &amp; Copilot Studio Consultancy" />
-  <meta name="twitter:description" content="We build Copilot Studio AI agents and integrate generative AI into your business — from customer support and internal knowledge assistants to document automation — powered by the Microsoft Power Platform." />
+  <meta name="twitter:description" content="We build Copilot Studio AI agents and automate the work behind them — from employee onboarding to customer support and invoice processing — on the Microsoft Power Platform." />
   <meta name="twitter:image" content="https://powervantagesolutions.com/og-image.png" />
+
+  <meta name="theme-color" content="#f5f6f8" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css?v=10" />
 
   <script type="application/ld+json">
   {
@@ -38,10 +52,11 @@
     "url": "https://powervantagesolutions.com/",
     "logo": "https://powervantagesolutions.com/logo.png",
     "image": "https://powervantagesolutions.com/logo.png",
-    "description": "Power Vantage Solutions is a specialist consultancy building Copilot Studio AI agents and integrating generative AI into business workflows — from custom apps and automated processes to AI Builder document processing and Power Platform governance strategy.",
+    "description": "Power Vantage Solutions is a specialist consultancy building Copilot Studio AI agents and integrating generative AI into business workflows — from employee lifecycle automation and custom apps to AI Builder document processing and Power Platform governance strategy.",
     "email": "hello@powervantagesolutions.com",
     "areaServed": ["Europe", "Remote"],
     "makesOffer": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Employee Lifecycle Automation" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Copilot Studio AI Agents" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Integrations" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Power Automate Workflow Automation" } },
@@ -53,282 +68,194 @@
 </head>
 <body>
 
-  <!-- ================= HEADER / NAV ================= -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= HEADER ================= -->
   <header class="site-header" id="siteHeader">
-    <nav class="nav">
-      <a href="#top" class="nav-brand">
-        <img src="logo.png" alt="" class="nav-logo-img" />
+    <nav class="nav" aria-label="Main">
+      <a href="/" class="nav-brand">
+        <img src="/logo.png" alt="" width="36" height="36" />
         <span>Power Vantage Solutions</span>
       </a>
       <div class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#use-cases">Use Cases</a>
-        <a href="#process">Process</a>
-        <a href="#about">About</a>
+        <a href="/solutions/">Solutions</a>
+        <a href="/#services">Services</a>
+        <a href="/#process">How we work</a>
+        <a href="/#about">About</a>
       </div>
-      <div class="nav-actions">
-        <a href="#contact" class="btn-pill-dark">Get in touch</a>
-        <button class="nav-toggle" aria-label="Toggle menu" onclick="toggleMenu()">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+      <a href="/#contact" class="btn btn-ink btn-sm nav-cta">Book a call</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMobile">
+        <span></span><span></span>
+      </button>
     </nav>
     <div class="nav-mobile" id="navMobile">
-      <a href="#services" onclick="closeMenu()">Services</a>
-      <a href="#use-cases" onclick="closeMenu()">Use Cases</a>
-      <a href="#process" onclick="closeMenu()">Process</a>
-      <a href="#about" onclick="closeMenu()">About</a>
-      <a href="#contact" onclick="closeMenu()">Get in touch</a>
+      <div class="nav-mobile-inner">
+        <a href="/solutions/">Solutions</a>
+        <a href="/#services">Services</a>
+        <a href="/#process">How we work</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Book a call</a>
+      </div>
     </div>
-    <div class="nav-progress" id="navProgress"></div>
   </header>
 
-  <main id="top">
+  <main id="main">
 
     <!-- ================= HERO ================= -->
     <section class="hero">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <h1 class="hero-title">
-            <span class="line-mask"><span class="line" data-line="1">AI agents,</span></span>
-            <span class="line-mask"><span class="line line--light" data-line="2">built into the</span></span>
-            <span class="line-mask"><span class="line" data-line="3"><span class="line--light">way you </span><span class="accent">work.</span></span></span>
-          </h1>
-          <p class="hero-sub" data-fade="1">We design Microsoft Copilot Studio agents and bring generative AI into the systems you already use — backed by Power Apps and Power Automate.</p>
-          <div class="hero-actions" data-fade="2">
-            <a href="#contact" class="btn btn-primary"><span>Start a project</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-            <a href="#use-cases" class="btn btn-outline">See it in action</a>
-          </div>
-          <div class="hero-stats" data-fade="3">
-            <div class="hero-stat"><span class="stat-title">Copilot Studio</span><span class="stat-caption">Agents &amp; assistants</span></div>
-            <div class="hero-stat"><span class="stat-title">Generative AI</span><span class="stat-caption">Business integrations</span></div>
-            <div class="hero-stat"><span class="stat-title">Power Platform</span><span class="stat-caption">Apps &amp; automation</span></div>
-          </div>
+      <div class="hero-copy">
+        <h1 class="hero-title">AI agents that do the admin your people shouldn't.</h1>
+        <p class="hero-sub">We build Microsoft Copilot Studio agents and the Power Platform automation behind them, so routine work like support, invoices and onboarding runs itself inside the tools you already use.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-ink">
+            <span>Book a free discovery call</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="/solutions/" class="btn btn-quiet">See our solutions</a>
         </div>
+        <dl class="hero-facts">
+          <div><dt>Copilot Studio</dt><dd>Agents &amp; assistants</dd></div>
+          <div><dt>Power Automate</dt><dd>Flows &amp; approvals</dd></div>
+          <div><dt>Power Apps</dt><dd>Apps on Dataverse</dd></div>
+        </dl>
+      </div>
 
-        <div class="chat-card" data-fade="2" aria-hidden="true">
-          <div class="chat-head">
-            <span class="chat-dot" id="chatDot"></span>
-            <span class="chat-title">Copilot agent</span>
-            <span class="chat-channel" id="chatChannel"></span>
-          </div>
-          <div class="chat-body" id="chatBody"></div>
-          <div class="chat-foot">
-            <span>Simulated conversation</span>
-            <span id="chatScenario">1 / 3</span>
-          </div>
-        </div>
+      <!-- Live agent run: decorative, simulated. Content is rendered by script.js (RUNS.home) -->
+      <figure class="run" data-run="home" aria-label="Example: an agent handling a support ticket, a batch of invoices and a new joiner"></figure>
+    </section>
+
+    <!-- ================= SOLUTIONS (teaser) ================= -->
+    <section class="section" id="solutions">
+      <div class="head">
+        <h2 class="h2">Solutions for the work every company repeats.</h2>
+        <p class="lede">Proven approaches we tailor to your systems and rules, then hand over so your team can run them.</p>
+      </div>
+
+      <a href="/solutions/employee-lifecycle/" class="teaser">
+        <span class="teaser-fan" aria-hidden="true">
+          <span class="mini-badge mini-badge--joiner"><span class="mini-slot"></span><span class="mini-band"></span><span class="mini-line"></span><span class="mini-line mini-line--short"></span></span>
+          <span class="mini-badge mini-badge--mover"><span class="mini-slot"></span><span class="mini-band"></span><span class="mini-line"></span><span class="mini-line mini-line--short"></span></span>
+          <span class="mini-badge mini-badge--leaver"><span class="mini-slot"></span><span class="mini-band"></span><span class="mini-line"></span><span class="mini-line mini-line--short"></span></span>
+        </span>
+        <span class="teaser-copy">
+          <strong class="teaser-title">Employee Lifecycle Automation</strong>
+          <span class="teaser-text">Accounts, access, licences and equipment handled automatically when people join, change role or leave.</span>
+        </span>
+        <span class="btn btn-quiet teaser-cta">
+          <span>Explore the solution</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </a>
+
+      <div class="also">
+        <span class="also-label">Also</span>
+        <a href="/solutions/#support">Customer support agent</a>
+        <a href="/solutions/#knowledge">Internal knowledge assistant</a>
+        <a href="/solutions/#invoices">Document &amp; invoice processing</a>
+        <a href="/solutions/#sales">Sales &amp; CRM assistant</a>
+        <a href="/solutions/#insights">Meeting &amp; reporting insights</a>
+        <a href="/solutions/" class="also-all">All solutions
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
       </div>
     </section>
 
     <!-- ================= SERVICES ================= -->
     <section class="section" id="services">
-      <div class="section-head">
-        <div data-reveal>
-          <span class="tag">What we do</span>
-          <h2 class="h-title">One partner for AI agents and the platform behind them.</h2>
+      <div class="split">
+        <div class="split-head">
+          <h2 class="h2">One partner for the agent and the platform behind it.</h2>
+          <p class="lede">An agent is only as good as the flows, apps and data it can reach. We build all of it.</p>
         </div>
-        <p class="section-sub" data-reveal="80">From Copilot Studio agents to generative AI inside your daily workflows — end-to-end AI and Power Platform delivery.</p>
+        <ul class="svc-list">
+          <li class="svc">
+            <h3>Copilot agents</h3>
+            <p>Agents built in Microsoft Copilot Studio that handle customer queries, internal support and multi-step decisions on their own.</p>
+            <span class="tags"><span>Conversational AI</span><span>Knowledge bases</span><span>Multi-channel</span></span>
+          </li>
+          <li class="svc">
+            <h3>AI integrations</h3>
+            <p>Generative AI embedded in the systems you already run, using Azure OpenAI and AI Builder.</p>
+            <span class="tags"><span>Azure OpenAI</span><span>AI Builder</span><span>Document processing</span></span>
+          </li>
+          <li class="svc">
+            <h3>Power Automate</h3>
+            <p>Workflow automation that removes repetitive work and the errors that come with it.</p>
+            <span class="tags"><span>Cloud &amp; desktop flows</span><span>Approvals</span><span>Integrations</span></span>
+          </li>
+          <li class="svc">
+            <h3>Power Apps</h3>
+            <p>Low-code and pro-code apps shaped around your processes, mobile-ready and connected from day one.</p>
+            <span class="tags"><span>Canvas &amp; model-driven</span><span>Custom connectors</span><span>Mobile</span></span>
+          </li>
+          <li class="svc">
+            <h3>Platform strategy</h3>
+            <p>Governance and a Centre of Excellence that keep your Power Platform practice healthy as it grows.</p>
+            <span class="tags"><span>CoE Starter Kit</span><span>Governance &amp; ALM</span><span>Training</span></span>
+          </li>
+        </ul>
       </div>
-
-      <div class="services-grid">
-        <article class="card" data-reveal>
-          <span class="card-num">01</span>
-          <h3>Copilot agents</h3>
-          <p>AI agents built in Microsoft Copilot Studio that handle customer queries, internal support and multi-step decisions on their own.</p>
-          <div class="chips">
-            <span>Conversational AI</span>
-            <span>Knowledge bases</span>
-            <span>Multi-channel</span>
-          </div>
-        </article>
-        <article class="card" data-reveal="70">
-          <span class="card-num">02</span>
-          <h3>AI integrations</h3>
-          <p>Generative AI and machine learning embedded in the systems you already run, using Azure OpenAI and AI Builder.</p>
-          <div class="chips">
-            <span>Azure OpenAI</span>
-            <span>AI Builder</span>
-            <span>Document processing</span>
-          </div>
-        </article>
-        <article class="card" data-reveal="140">
-          <span class="card-num">03</span>
-          <h3>Power Automate</h3>
-          <p>Workflow automation that removes repetitive work and errors, so your team can focus on what matters.</p>
-          <div class="chips">
-            <span>Cloud &amp; desktop flows</span>
-            <span>Approvals</span>
-            <span>Integrations</span>
-          </div>
-        </article>
-        <article class="card" data-reveal>
-          <span class="card-num">04</span>
-          <h3>Power Apps</h3>
-          <p>Low-code and pro-code apps shaped around your processes — mobile-ready, connected and scalable from day one.</p>
-          <div class="chips">
-            <span>Canvas &amp; model-driven</span>
-            <span>Custom connectors</span>
-            <span>Mobile</span>
-          </div>
-        </article>
-        <article class="card" data-reveal="70">
-          <span class="card-num">05</span>
-          <h3>Platform strategy</h3>
-          <p>Governance and a Centre of Excellence that keep your Power Platform practice sustainable as it grows.</p>
-          <div class="chips">
-            <span>CoE Starter Kit</span>
-            <span>Governance &amp; ALM</span>
-            <span>Training</span>
-          </div>
-        </article>
-        <a href="#contact" class="card card--dark" data-reveal="140">
-          <span class="card-flag">Free</span>
-          <h3>Not sure where to start?</h3>
-          <p>We'll look at your current processes and point to the highest-impact automation — at no cost.</p>
-          <span class="card-cta">
-            <span>Book a discovery call</span>
-            <span class="card-cta-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ================= USE CASES ================= -->
-    <section class="section" id="use-cases">
-      <div class="section-head section-head--split">
-        <div data-reveal>
-          <span class="tag">AI in practice</span>
-          <h2 class="h-title">What an AI agent does in your business.</h2>
-        </div>
-        <div class="section-head-right" data-reveal="80">
-          <p class="section-sub section-sub--sm">Six ways Copilot Studio agents slot into the tools you already use.</p>
-          <div class="carousel-nav">
-            <button class="round-btn" id="ucPrev" aria-label="Previous">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-            </button>
-            <button class="round-btn round-btn--dark" id="ucNext" aria-label="Next">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="carousel" id="ucCarousel" data-reveal>
-        <div class="carousel-track" id="ucTrack">
-          <article class="uc-card">
-            <span class="card-num">01 / 06</span>
-            <h3>Customer support agent</h3>
-            <p>Answers questions and resolves common tickets around the clock — handing over to a person only when it should.</p>
-            <div class="flow"><span>Web · Teams · WhatsApp</span><span class="flow-arrow">→</span><span class="flow-mid">Agent</span><span class="flow-arrow">→</span><span>Human handoff</span></div>
-          </article>
-          <article class="uc-card">
-            <span class="card-num">02 / 06</span>
-            <h3>Internal knowledge assistant</h3>
-            <p>Staff ask HR, IT and policy questions in Teams and get accurate answers from your own documents.</p>
-            <div class="flow"><span>Teams</span><span class="flow-arrow">→</span><span class="flow-mid">Agent</span><span class="flow-arrow">→</span><span>SharePoint · Dataverse</span></div>
-          </article>
-          <article class="uc-card">
-            <span class="card-num">03 / 06</span>
-            <h3>Sales &amp; CRM assistant</h3>
-            <p>Qualifies inbound leads, drafts personal follow-ups and keeps your CRM current — so sales can sell, not type.</p>
-            <div class="flow"><span>Inbound lead</span><span class="flow-arrow">→</span><span class="flow-mid">Agent</span><span class="flow-arrow">→</span><span>Dynamics 365</span></div>
-          </article>
-          <article class="uc-card">
-            <span class="card-num">04 / 06</span>
-            <h3>Document &amp; invoice processing</h3>
-            <p>Reads invoices, contracts and forms, extracts what matters and routes it into finance or ERP automatically.</p>
-            <div class="flow"><span>PDF · Email</span><span class="flow-arrow">→</span><span class="flow-mid">AI Builder</span><span class="flow-arrow">→</span><span>ERP</span></div>
-          </article>
-          <article class="uc-card">
-            <span class="card-num">05 / 06</span>
-            <h3>Meeting &amp; reporting insights</h3>
-            <p>Summarises meetings and turns Power BI data into plain-language reports your team can act on — no analyst needed.</p>
-            <div class="flow"><span>Meetings · Power BI</span><span class="flow-arrow">→</span><span class="flow-mid">Gen AI</span><span class="flow-arrow">→</span><span>Clear report</span></div>
-          </article>
-          <article class="uc-card">
-            <span class="card-num">06 / 06</span>
-            <h3>Employee onboarding agent</h3>
-            <p>Guides new hires through setup and policy questions while Power Automate provisions accounts, access and equipment.</p>
-            <div class="flow"><span>New hire</span><span class="flow-arrow">→</span><span class="flow-mid">Agent</span><span class="flow-arrow">→</span><span>Accounts · Access</span></div>
-          </article>
-        </div>
-      </div>
-      <div class="carousel-rail"><div class="carousel-thumb" id="ucThumb"></div></div>
     </section>
 
     <!-- ================= PROCESS ================= -->
     <section class="section" id="process">
-      <div class="process-grid">
-        <div class="process-intro">
-          <span class="tag" data-reveal>How we work</span>
-          <h2 class="h-title" data-reveal="60">From idea to live agent in weeks, not months.</h2>
-          <p class="section-sub" data-reveal="120">A clear, low-risk path from the first conversation to an AI agent running inside your business.</p>
-        </div>
-        <ol class="process-steps" id="processSteps">
-          <span class="process-line"></span>
-          <span class="process-line-fill" id="processFill"></span>
-          <li data-reveal>
-            <span class="step-num" data-step="1">01</span>
-            <h3>Discover</h3>
-            <p>We map your processes, systems and data to find where an AI agent will have the most impact.</p>
-          </li>
-          <li data-reveal>
-            <span class="step-num" data-step="2">02</span>
-            <h3>Design</h3>
-            <p>We shape the agent's conversations, guardrails and data connections around how your team actually works.</p>
-          </li>
-          <li data-reveal>
-            <span class="step-num" data-step="3">03</span>
-            <h3>Build &amp; integrate</h3>
-            <p>We build the Copilot Studio agent and connect it to Power Platform, Microsoft 365 and your business systems.</p>
-          </li>
-          <li data-reveal>
-            <span class="step-num" data-step="4">04</span>
-            <h3>Support &amp; scale</h3>
-            <p>We monitor performance, refine answers and extend the agent to new use cases as you grow.</p>
-          </li>
-        </ol>
+      <div class="head">
+        <h2 class="h2">From first call to a live agent in weeks.</h2>
+        <p class="lede">A clear, low-risk path from the first conversation to something running inside your business.</p>
       </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-n">1</span>
+          <h3>Discover</h3>
+          <p>We map your processes, systems and data to find where an agent or automation will have the most impact.</p>
+        </li>
+        <li class="step">
+          <span class="step-n">2</span>
+          <h3>Design</h3>
+          <p>We shape conversations, approvals, guardrails and data connections around how your team actually works.</p>
+        </li>
+        <li class="step">
+          <span class="step-n">3</span>
+          <h3>Build &amp; integrate</h3>
+          <p>We build it and connect it to Power Platform, Microsoft 365 and your business systems.</p>
+        </li>
+        <li class="step">
+          <span class="step-n">4</span>
+          <h3>Support &amp; scale</h3>
+          <p>We monitor, refine and extend it to new processes as you grow, and train your team to run it.</p>
+        </li>
+      </ol>
     </section>
 
     <!-- ================= ABOUT ================= -->
     <section class="section" id="about">
-      <div class="about-grid">
-        <div class="about-intro">
-          <span class="tag" data-reveal>Who we are</span>
-          <h2 class="h-title" data-reveal="60">Your AI &amp; Copilot Studio partner.</h2>
-          <p class="section-sub" data-reveal="120">Power Vantage Solutions is a specialist consultancy building AI agents with Microsoft Copilot Studio and bringing generative AI into real business workflows, backed by the wider Power Platform.</p>
-          <p class="section-sub" data-reveal="160">We pair deep technical skill with a business-first mindset — and leave your team able to run what we build.</p>
+      <div class="split">
+        <div class="split-head">
+          <h2 class="h2">Your AI and Copilot Studio partner.</h2>
         </div>
-        <div class="about-side">
-          <div class="about-pillars" data-reveal="100">
-            <div class="about-pillar"><strong>Fast delivery</strong><span>Rapid prototypes and iterative releases put value in your hands quickly.</span></div>
-            <div class="about-pillar"><strong>Enterprise grade</strong><span>Security, governance and scale designed in from the start.</span></div>
-            <div class="about-pillar"><strong>True partnership</strong><span>We work alongside your team and transfer knowledge for the long run.</span></div>
-          </div>
-          <div class="about-chips" data-reveal="240">
-            <span>End-to-end delivery</span>
-            <span>AI &amp; Power Platform specialists</span>
-            <span>Europe &amp; remote</span>
-          </div>
+        <div class="about-body">
+          <p class="lede">Power Vantage Solutions is a specialist consultancy building AI agents with Microsoft Copilot Studio and bringing generative AI into real business workflows, backed by the wider Power Platform.</p>
+          <p class="lede">We pair deep technical skill with a business-first mindset, and we leave your team able to run what we build.</p>
+          <dl class="pillars">
+            <div><dt>Fast delivery</dt><dd>Prototypes and iterative releases put value in your hands quickly.</dd></div>
+            <div><dt>Enterprise grade</dt><dd>Security, governance and scale designed in from the start.</dd></div>
+            <div><dt>True partnership</dt><dd>We work alongside your team and transfer knowledge for the long run.</dd></div>
+            <div><dt>Where we work</dt><dd>Europe and remote.</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- ================= CTA BANNER ================= -->
+    <!-- ================= CTA ================= -->
     <section class="section">
-      <div class="cta-banner" data-reveal>
-        <h2><span>Not sure where AI fits? Let's find out — </span><span class="accent">free.</span></h2>
-        <div class="cta-banner-row">
-          <p>A short discovery call to map your processes and spot the highest-impact place for an agent.</p>
-          <a href="#contact" class="btn btn-primary">
+      <div class="cta">
+        <img src="/logo.png" alt="" class="cta-mark" width="56" height="56" />
+        <h2>Not sure where AI fits? Let's find out, free.</h2>
+        <div class="cta-row">
+          <p>A short discovery call to map your processes and find the highest-impact place for an agent or automation.</p>
+          <a href="#contact" class="btn btn-paper">
             <span>Book a discovery call</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </div>
       </div>
@@ -336,44 +263,44 @@
 
     <!-- ================= CONTACT ================= -->
     <section class="section" id="contact">
-      <div class="contact-grid">
-        <div class="contact-info">
-          <span class="tag" data-reveal>Get in touch</span>
-          <h2 class="h-title" data-reveal="60">Let's build something useful.</h2>
-          <p class="section-sub" data-reveal="120">Tell us what you'd like to automate. We reply within one business day.</p>
-          <div class="contact-rows" data-reveal="160">
+      <div class="split split--contact">
+        <div class="split-head">
+          <h2 class="h2">Let's build something useful.</h2>
+          <p class="lede">Tell us what you'd like to automate. We reply within one business day.</p>
+          <div class="contact-rows">
             <a href="mailto:hello@powervantagesolutions.com" class="contact-row">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               <span>hello@powervantagesolutions.com</span>
             </a>
             <div class="contact-row contact-row--static">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
               <span>Europe &amp; remote</span>
             </div>
           </div>
         </div>
 
-        <div class="contact-card" data-reveal="100">
+        <div class="form-card">
           <form class="contact-form" id="contactForm" onsubmit="return handleSubmit(event)" novalidate>
             <div class="form-row">
               <div class="field">
                 <label for="pv-name">Your name</label>
-                <input id="pv-name" name="name" class="input" type="text" autocomplete="name" placeholder="Jane Smith" required />
-                <span class="field-err" id="errName"></span>
+                <input id="pv-name" name="name" class="input" type="text" autocomplete="name" required />
+                <span class="field-err" id="errName" aria-live="polite"></span>
               </div>
               <div class="field">
-                <label for="pv-company">Company</label>
-                <input id="pv-company" name="company" class="input" type="text" autocomplete="organization" placeholder="Acme Corp" />
+                <label for="pv-company">Company <span class="opt">optional</span></label>
+                <input id="pv-company" name="company" class="input" type="text" autocomplete="organization" />
               </div>
             </div>
             <div class="field">
-              <label for="pv-email">Email address</label>
-              <input id="pv-email" name="email" class="input" type="email" autocomplete="email" placeholder="jane@acme.com" required />
-              <span class="field-err" id="errEmail"></span>
+              <label for="pv-email">Work email</label>
+              <input id="pv-email" name="email" class="input" type="email" autocomplete="email" required />
+              <span class="field-err" id="errEmail" aria-live="polite"></span>
             </div>
-            <div class="field">
-              <label>What are you interested in?</label>
+            <fieldset class="field">
+              <legend>What are you interested in?</legend>
               <div class="seg-group" id="serviceGroup">
+                <label class="seg-opt"><input type="radio" name="service" value="Employee lifecycle"><span>Employee lifecycle</span></label>
                 <label class="seg-opt"><input type="radio" name="service" value="Copilot agents"><span>Copilot agents</span></label>
                 <label class="seg-opt"><input type="radio" name="service" value="AI integrations"><span>AI integrations</span></label>
                 <label class="seg-opt"><input type="radio" name="service" value="Automation"><span>Automation</span></label>
@@ -381,25 +308,25 @@
                 <label class="seg-opt"><input type="radio" name="service" value="Strategy"><span>Strategy</span></label>
                 <label class="seg-opt"><input type="radio" name="service" value="Not sure yet"><span>Not sure yet</span></label>
               </div>
-            </div>
+            </fieldset>
             <div class="field">
               <label for="pv-msg">Message</label>
-              <textarea id="pv-msg" name="message" class="input" rows="5" placeholder="Tell us about your project or challenge..." required></textarea>
-              <span class="field-err" id="errMessage"></span>
+              <textarea id="pv-msg" name="message" class="input" rows="5" placeholder="The process you'd like to automate, and the systems involved" required></textarea>
+              <span class="field-err" id="errMessage" aria-live="polite"></span>
             </div>
-            <button type="submit" class="btn btn-primary btn-full">
+            <button type="submit" class="btn btn-ink btn-full">
               <span class="btn-text">Send message</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
           </form>
 
           <div class="contact-success" id="contactSuccess" hidden>
-            <span class="success-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span class="success-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
             </span>
-            <h3><span>Thanks,</span> <span id="successName"></span></h3>
+            <h3>Thanks, <span id="successName"></span></h3>
             <p>We've got your message and will reply within one business day.</p>
-            <button type="button" class="btn btn-outline" id="contactReset">Send another message</button>
+            <button type="button" class="btn btn-quiet" id="contactReset">Send another message</button>
           </div>
         </div>
       </div>
@@ -411,18 +338,21 @@
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <img src="logo.png" alt="Power Vantage Solutions logo" />
+        <img src="/logo.png" alt="Power Vantage Solutions logo" width="24" height="24" />
         <span>Power Vantage Solutions</span>
       </div>
-      <a href="#services">Services</a>
-      <a href="#use-cases">Use Cases</a>
-      <a href="#about">About</a>
-      <a href="#contact">Get in touch</a>
-      <span class="footer-copy">© 2026 Power Vantage Solutions. All rights reserved.</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/solutions/">Solutions</a>
+        <a href="/solutions/employee-lifecycle/">Employee lifecycle</a>
+        <a href="/#services">Services</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <span class="footer-copy">© 2026 Power Vantage Solutions</span>
     </div>
   </footer>
 
-  <script src="translations.js?v=8"></script>
-  <script src="script.js?v=8"></script>
+  <script src="/translations.js?v=10"></script>
+  <script src="/script.js?v=10"></script>
 </body>
 </html>
