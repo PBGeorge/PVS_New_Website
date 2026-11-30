@@ -123,11 +123,11 @@ const RUNS = {
   approvals: [
     {
       tab: 'Leave', tone: 'blue', stamp: 'Approved', stampAt: -1,
-      source: 'SharePoint form · leave request', text: 'Annual leave, Monday 11 to Friday 22 January. Andrei Dobre covers for me.',
+      source: 'Request form · leave request', text: 'Annual leave, Monday 11 to Friday 22 January. Andrei Dobre covers for me.',
       org: 'Halden Logistics · Leave', stateStart: 'In review', state: 'Approved', tile: 'IM', title: 'Leave request 1047',
       sub: 'Ioana Marin · annual leave', meta: [['Working days', '10.0'], ['Dates', '11–22 Jan']],
       tasks: [
-        ['Dates and working days checked', 'SharePoint'],
+        ['Dates and working days checked', 'Power Automate'],
         ['Line manager found: Radu Stan', 'Entra ID'],
         ['Approved by Radu Stan', 'Teams'],
         ['Over 5 days, so HR approved too', 'Teams'],
@@ -136,12 +136,12 @@ const RUNS = {
     },
     {
       tab: 'Expense', tone: 'teal', stamp: 'Approved', stampAt: -1,
-      source: 'SharePoint form · expense claim', text: 'Two nights in Cluj for the client visit. Hotel receipt attached.',
+      source: 'Request form · expense claim', text: 'Two nights in Cluj for the client visit. Hotel receipt attached.',
       org: 'Halden Logistics · Expenses', stateStart: 'In review', state: 'Approved', tile: '€', title: 'Claim EXP-0388',
       sub: 'Matei Vlad · accommodation', meta: [['Amount', '€412.60'], ['Receipt', 'Attached']],
       tasks: [
-        ['Receipt and date checked', 'SharePoint'],
-        ['Rule matched: accommodation over €250', 'SharePoint'],
+        ['Receipt and date checked', 'Power Automate'],
+        ['Rule matched: accommodation over €250', 'Routing rules'],
         ['Approved by line manager', 'Teams'],
         ['Approved by Finance', 'Teams'],
         ['Finance told it is ready to pay', 'Outlook'],
@@ -149,15 +149,15 @@ const RUNS = {
     },
     {
       tab: 'Purchase', tone: 'gold', stamp: 'Approved', stampAt: -1,
-      source: 'SharePoint form · purchase request', text: 'Three laptops for the new Finance hires. Supplier quote attached.',
+      source: 'Request form · purchase request', text: 'Three laptops for the new Finance hires. Supplier quote attached.',
       org: 'Halden Logistics · Purchasing', stateStart: 'In review', state: 'Approved', tile: 'PR', title: 'Request PR-0215',
       sub: 'IT hardware · 3 laptops', meta: [['Amount', '€3,870.00'], ['Needed by', '02 Feb 2027']],
       tasks: [
-        ['Supplier, date and quote checked', 'SharePoint'],
+        ['Supplier, date and quote checked', 'Power Automate'],
         ['Approved by the budget owner', 'Teams'],
         ['Over €2,500, so Procurement approved too', 'Teams'],
         ['Procurement asked to raise the PO', 'Outlook'],
-        ['Decision written to the log', 'SharePoint'],
+        ['Decision written to the log', 'Audit log'],
       ],
     },
   ],
