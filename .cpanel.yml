@@ -16,5 +16,8 @@ deployment:
     - /bin/cp sitemap.xml $DEPLOYPATH
     - /bin/cp robots.txt $DEPLOYPATH
     - /bin/cp .htaccess $DEPLOYPATH
+    - /bin/mkdir -p ${DEPLOYPATH}solutions/employee-lifecycle
+    - /bin/cp solutions/index.html ${DEPLOYPATH}solutions/
+    - /bin/cp solutions/employee-lifecycle/index.html ${DEPLOYPATH}solutions/employee-lifecycle/
     - /bin/mkdir -p ${DEPLOYPATH}food
     - /bin/cp -R food/. ${DEPLOYPATH}food/
