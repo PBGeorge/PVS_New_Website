@@ -123,22 +123,22 @@ const RUNS = {
   approvals: [
     {
       tab: 'Leave', tone: 'blue', stamp: 'Approved', stampAt: -1,
-      source: 'Request form · leave request', text: 'Annual leave, Monday 11 to Friday 22 January. Andrei Dobre covers for me.',
-      org: 'Halden Logistics · Leave', stateStart: 'In review', state: 'Approved', tile: 'IM', title: 'Leave request 1047',
-      sub: 'Ioana Marin · annual leave', meta: [['Working days', '10.0'], ['Dates', '11–22 Jan']],
+      source: 'Request form · leave request', text: 'Annual leave, Monday 11 to Friday 22 January. Daniel Reyes covers for me.',
+      org: 'Halden Logistics · Leave', stateStart: 'In review', state: 'Approved', tile: 'MC', title: 'Leave request 1047',
+      sub: 'Maya Collins · annual leave', meta: [['Working days', '10.0'], ['Dates', '11–22 Jan']],
       tasks: [
         ['Dates and working days checked', 'Power Automate'],
-        ['Line manager found: Radu Stan', 'Entra ID'],
-        ['Approved by Radu Stan', 'Teams'],
+        ['Line manager found: Sam Turner', 'Entra ID'],
+        ['Approved by Sam Turner', 'Teams'],
         ['Over 5 days, so HR approved too', 'Teams'],
-        ['Ioana and Andrei told', 'Outlook'],
+        ['Maya and Daniel told', 'Outlook'],
       ],
     },
     {
       tab: 'Expense', tone: 'teal', stamp: 'Approved', stampAt: -1,
-      source: 'Request form · expense claim', text: 'Two nights in Cluj for the client visit. Hotel receipt attached.',
+      source: 'Request form · expense claim', text: 'Two nights away for a client visit. Hotel receipt attached.',
       org: 'Halden Logistics · Expenses', stateStart: 'In review', state: 'Approved', tile: '€', title: 'Claim EXP-0388',
-      sub: 'Matei Vlad · accommodation', meta: [['Amount', '€412.60'], ['Receipt', 'Attached']],
+      sub: 'Leo Hartman · accommodation', meta: [['Amount', '€412.60'], ['Receipt', 'Attached']],
       tasks: [
         ['Receipt and date checked', 'Power Automate'],
         ['Rule matched: accommodation over €250', 'Routing rules'],
