@@ -6,6 +6,7 @@ Recorded from the built site (`index.html`, `style.css`, `script.js`), 2026-11-3
 - `/` home: hero with the agent run (support ticket, invoice batch, new joiner), a compact Solutions teaser (Employee Lifecycle Automation card + links to the other solutions), services, process, about, CTA, contact form.
 - `/solutions/`: every solution. Employee Lifecycle Automation as the featured card, the rest as a ruled list with "Ask about this" links. New solutions get a new `.sol` row.
 - `/solutions/employee-lifecycle/`: the full Employee Lifecycle Automation page with its own Onboarding / Role change / Offboarding run.
+- `/solutions/approvals/`: Approval Workflows. Same split hero with its own run (Leave / Expense / Purchase = blue / teal / gold), then the three products, the request trail, controls, platform fit, limits, delivery.
 Header and footer are copied into each page. Links use root paths (`/style.css`, `/#contact`). `?service=<value>` on the home URL pre-selects that option in the contact form.
 
 ## Idea
@@ -27,6 +28,10 @@ Schibsted Grotesk 400/500/600 for everything. JetBrains Mono only for data: staf
 - **Agent run** (`<figure data-run="home|lifecycle">`): built by `script.js` from `RUNS`. Add a page's scenarios there.
 - **Badge / record card**: card with a punched lanyard slot (staff badges only; `.badge--plain` for tickets and invoices), a coloured band in the state colour, a monogram photo tile, mono meta. Revoked = grayscale + a rotated "Access revoked" stamp.
 - **Mini badge**: 52×70 lanyard badge, used as the lifecycle stage marker and fanned in the teaser card.
+- **Approval slip** (`.mini-badge--slip`): the mini badge without a lanyard slot, with a tick in the tone ink. Marks the approval products, as the lanyard badge marks lifecycle stages.
+- **Decision stamp**: the run's stamp. `Access revoked` greys the card (offboarding); any other stamp (`Approved`) lands in the tone ink as the last task completes (`stampAt: -1`). `stateStart` shows an interim state (`In review`) until then.
+- **Request trail** (`.trail`): numbered nodes joined by a line; an optional stage (`.is-optional`) gets a dashed node and dashed connectors. Vertical below 980px.
+- **Limits ladder** (`.ladder`): ruled rows, a limit on the left and what to build instead on the right.
 - **Teaser card** (`.teaser`): whole-card link to a solution page.
 - **Ruled lists** (`.sol`, `.svc`, `.pillars`): hairline-separated rows instead of card grids.
 - **Flow chips**: white pills joined by drawn arrows; the active step (Agent, AI Builder) is an ink pill.

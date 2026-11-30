@@ -120,6 +120,47 @@ const RUNS = {
       ],
     },
   ],
+  approvals: [
+    {
+      tab: 'Leave', tone: 'blue', stamp: 'Approved', stampAt: -1,
+      source: 'SharePoint form · leave request', text: 'Annual leave, Monday 11 to Friday 22 January. Andrei Dobre covers for me.',
+      org: 'Halden Logistics · Leave', stateStart: 'In review', state: 'Approved', tile: 'IM', title: 'Leave request 1047',
+      sub: 'Ioana Marin · annual leave', meta: [['Working days', '10.0'], ['Dates', '11–22 Jan']],
+      tasks: [
+        ['Dates and working days checked', 'SharePoint'],
+        ['Line manager found: Radu Stan', 'Entra ID'],
+        ['Approved by Radu Stan', 'Teams'],
+        ['Over 5 days, so HR approved too', 'Teams'],
+        ['Ioana and Andrei told', 'Outlook'],
+      ],
+    },
+    {
+      tab: 'Expense', tone: 'teal', stamp: 'Approved', stampAt: -1,
+      source: 'SharePoint form · expense claim', text: 'Two nights in Cluj for the client visit. Hotel receipt attached.',
+      org: 'Halden Logistics · Expenses', stateStart: 'In review', state: 'Approved', tile: '€', title: 'Claim EXP-0388',
+      sub: 'Matei Vlad · accommodation', meta: [['Amount', '€412.60'], ['Receipt', 'Attached']],
+      tasks: [
+        ['Receipt and date checked', 'SharePoint'],
+        ['Rule matched: accommodation over €250', 'SharePoint'],
+        ['Approved by line manager', 'Teams'],
+        ['Approved by Finance', 'Teams'],
+        ['Finance told it is ready to pay', 'Outlook'],
+      ],
+    },
+    {
+      tab: 'Purchase', tone: 'gold', stamp: 'Approved', stampAt: -1,
+      source: 'SharePoint form · purchase request', text: 'Three laptops for the new Finance hires. Supplier quote attached.',
+      org: 'Halden Logistics · Purchasing', stateStart: 'In review', state: 'Approved', tile: 'PR', title: 'Request PR-0215',
+      sub: 'IT hardware · 3 laptops', meta: [['Amount', '€3,870.00'], ['Needed by', '02 Feb 2027']],
+      tasks: [
+        ['Supplier, date and quote checked', 'SharePoint'],
+        ['Approved by the budget owner', 'Teams'],
+        ['Over €2,500, so Procurement approved too', 'Teams'],
+        ['Procurement asked to raise the PO', 'Outlook'],
+        ['Decision written to the log', 'SharePoint'],
+      ],
+    },
+  ],
 };
 const CHECK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 
@@ -171,7 +212,8 @@ document.querySelectorAll('[data-run]').forEach((run) => {
 
   const list = el('ol', 'run-tasks');
   const foot = el('figcaption', 'run-foot');
-  foot.innerHTML = '<span><span class="live-dot" aria-hidden="true"></span>Agent at work</span><span>Simulated example</span>';
+  foot.innerHTML = '<span><span class="live-dot" aria-hidden="true"></span></span><span>Simulated example</span>';
+  foot.firstChild.append(run.dataset.label || 'Agent at work');
 
   run.replaceChildren(tabs, request, card, list, foot);
 
@@ -192,11 +234,19 @@ document.querySelectorAll('[data-run]').forEach((run) => {
     }));
   }
 
-  function apply(st) {
+  // a stamp lands as the last task finishes (stampAt -1) or as a given task does (revoke: 0)
+  const stampKind = (st) => (st.stamp === 'Access revoked' ? 'is-revoked' : 'is-approved');
+  const stampIndex = (st) => (st.stampAt == null ? 0 : st.stampAt < 0 ? st.tasks.length + st.stampAt : st.stampAt);
+  function land(st) {
+    run.classList.add(stampKind(st));
+    state.textContent = st.state;
+  }
+
+  function apply(st, { final = false } = {}) {
     source.textContent = st.source;
     text.textContent = st.text;
     org.textContent = st.org;
-    state.textContent = st.state;
+    state.textContent = final ? st.state : (st.stateStart || st.state);
     tile.textContent = st.tile;
     title.textContent = st.title;
     sub.textContent = st.sub;
@@ -219,13 +269,13 @@ document.querySelectorAll('[data-run]').forEach((run) => {
     run.dataset.title = st.title;
     run.dataset.tone = st.tone;
     tabs.style.setProperty('--i', i);
-    run.classList.remove('is-revoked');
+    run.classList.remove('is-revoked', 'is-approved');
     tabBtns.forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
 
     if (!animate || reduceMotion) {
-      apply(st);
+      apply(st, { final: true });
       renderTasks(st, true);
-      if (st.stamp) run.classList.add('is-revoked');
+      if (st.stamp) land(st);
       return;
     }
 
@@ -241,7 +291,7 @@ document.querySelectorAll('[data-run]').forEach((run) => {
         later(() => {
           li.classList.remove('is-working');
           li.classList.add('is-done');
-          if (st.stamp && k === 0) run.classList.add('is-revoked');
+          if (st.stamp && k === stampIndex(st)) land(st);
         }, t);
         t += 120;
       });
@@ -258,7 +308,11 @@ document.querySelectorAll('[data-run]').forEach((run) => {
   renderTasks(steps[0], false);
   // run only while visible
   new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) { clear(); renderTasks(steps[current], true); }
+    if (!entry.isIntersecting) {
+      clear();
+      renderTasks(steps[current], true);
+      if (steps[current].stamp) land(steps[current]);
+    }
     else if (!timers.length) show(current);
   }, { threshold: 0.2 }).observe(run);
 });

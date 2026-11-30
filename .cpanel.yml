@@ -19,5 +19,7 @@ deployment:
     - /bin/mkdir -p ${DEPLOYPATH}solutions/employee-lifecycle
     - /bin/cp solutions/index.html ${DEPLOYPATH}solutions/
     - /bin/cp solutions/employee-lifecycle/index.html ${DEPLOYPATH}solutions/employee-lifecycle/
+    - /bin/mkdir -p ${DEPLOYPATH}solutions/approvals
+    - /bin/cp solutions/approvals/index.html ${DEPLOYPATH}solutions/approvals/
     - /bin/mkdir -p ${DEPLOYPATH}food
     - /bin/cp -R food/. ${DEPLOYPATH}food/
